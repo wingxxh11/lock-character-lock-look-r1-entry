@@ -16,34 +16,34 @@ import os
 # reference, shot, voice, finish, and QC stages stay easy to audit.
 LINES = [
     (
-        'LOCK(verbatim first,every prompt):'
+        '1 LOCK(verbatim first,every prompt):'
         '"Rafi,34,lean oval face,short black curls,scar left brow,'
         'round brass glasses,rust jacket #B5522D,cream tee,jeans,'
         'sneakers,6-heads-tall,flat2D,bold outline"'
         'Swap once,freeze;never change face/hair/glasses/outfit.'
     ),
     (
-        'REF:front/3-4/profile/back,6 expressions,6 poses,flat light;'
+        '2 REF:front/3-4/profile/back,6 expressions,6 poses,flat light;'
         'attach always,.8(LoRA.7 if supported),same seed;'
         'wardrobe/props/bg fixed.'
     ),
     (
-        'SHOT:[lock]+[action+expression]'
+        '3 SHOT:[lock]+[action+expression]'
         '+[wide/med/close+lens+move]+[place+time+light];'
         'neg:"different person,outfit/hair swap,extra fingers,text"'
         '4 takes,keep matches;cut on action,last frame=next first.'
     ),
     (
-        'VOICE:one clone:warm,medium pitch,slight smile,145wpm;'
+        '4 VOICE:one clone:warm,medium pitch,slight smile,145wpm;'
         '<=12 words/shot,.3s pauses,dialogue first,lip-sync to it;'
         'music-18dB under speech,steady ambience,SFX on action.'
     ),
     (
-        'FINISH:2x upscale>24fps interpolate>deflicker>inpaint drift;'
+        '5 FINISH:2x upscale>24fps interpolate>deflicker>inpaint drift;'
         '1080x1920,H.264 12Mbps,-14LUFS.'
     ),
     (
-        'QC:reject face/hair/glasses/outfit/voice changes.'
+        '6 QC:reject face/hair/glasses/outfit/voice changes.'
         'Drift>raise ref,shorten;flicker>deflicker,fewer cuts;'
         'sync>re-time;style>reattach sheet.One variable/regen.'
     ),
